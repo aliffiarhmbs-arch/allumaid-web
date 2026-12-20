@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AllumaID — Perpustakaan Prompt Pribadi</title>
+<meta name="description" content="Prompt siap salin dengan preview: sheet karakter, storyboard, pertarungan silat, dialog Sunda, fakta unik, affiliate.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#10130f;color:#f2efe6}
+header{padding:28px 18px 14px;max-width:1100px;margin:auto}h1{margin:0;font-size:38px;letter-spacing:.5px}h1 span{color:#e8c547}
+.sub{color:#c9c4b4;margin:8px 0 18px}
+input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid #3a4034;background:#1a1f18;color:#fff;font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{cursor:pointer;border:1px solid #454d3e;background:#20261e;color:#f2efe6;padding:9px 14px;border-radius:999px;font-size:14px}
+button.on{background:#e8c547;color:#171a14;border-color:#e8c547;font-weight:700}
+main{max-width:1100px;margin:auto;padding:6px 18px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#1a1f18;border:1px solid #333a2f;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.prev{height:150px;position:relative}
+.prev svg{width:100%;height:100%;display:block}
+.tag{position:absolute;top:10px;left:10px;background:#000a;padding:4px 10px;border-radius:999px;font-size:12px;color:#e8c547}
+.body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+h2{margin:0;font-size:18px}.desc{color:#c9c4b4;font-size:14px;margin:0}
+pre{white-space:pre-wrap;word-break:break-word;background:#11150f;border:1px solid #2c3329;border-radius:12px;padding:10px;font-size:12.5px;line-height:1.5;max-height:170px;overflow:auto;margin:0;color:#e6e2d4}
+.copy{background:#e8c547;color:#171a14;font-weight:700;border:0;padding:12px;border-radius:12px;margin-top:auto}
+footer{max-width:1100px;margin:auto;padding:0 18px 30px;color:#8f8a7a;font-size:13px}
+.empty{grid-column:1/-1;text-align:center;color:#c9c4b4;padding:40px}
+</style></head><body>
+<header><h1>Alluma<span>ID</span></h1>
+<p class="sub">Perpustakaan prompt pribadi — sudah jadi, tinggal salin, ada preview-nya.</p>
+<input id="q" type="search" placeholder="Cari prompt… misalnya: Jawara, tongkat, fakta unik">
+<div class="filters" id="f"></div></header>
+<main id="grid"></main>
+<footer>AllumaID · prompt pribadi · preview ilustrasi CSS/SVG sendiri</footer>
+<script>
+const P=[
+{cat:"Sheet",title:"Sheet Karakter Bapa Ahmad (35)",desc:"6 panel, gondrong, kaus hijau kusam, sarung batik gelap.",hue:95,icon:"👤",prompt:`Create a character sheet, 6 panels in one image, photorealistic 1980s Indonesian silat film look, faded analog film colors, plain neutral background, no text, no labels, no watermark.
+
+Main character Bapa Ahmad, a Sundanese village man aged 35, youthful strong handsome face like an old Wiro Sableng film hero, long black hair loose down to his shoulders and upper chest, not tied, no gray hair, sun-darkened skin, sharp arrogant gaze, muscular build, wearing a faded dull green t-shirt with rolled-up sleeves and a tied dark batik sarong, barefoot.
+
+Panel 1: front portrait, face large and clear. Panel 2: side profile portrait. Panel 3: full body standing, arms crossed, arrogant. Panel 4: sitting cross-legged playing domino gambling, holding domino tiles. Panel 5: fighting stance, one hand raised ready to block. Panel 6: angry expression, shouting, veins tense.
+
+Same exact face, same hair, same clothes in every panel. No other people, no modern clothes, no headcloth, no hat, not old, not middle-aged.`},
+{cat:"Sheet",title:"Sheet Jawara (versi terbaru)",desc:"6 panel, kaus tanpa lengan gelap, rambut pendek acak.",hue:10,icon:"💪",prompt:`Create a character sheet, 6 panels in one image, photorealistic 1980s Indonesian silat film look, faded analog film colors, plain neutral background, no text, no labels, no watermark.
+
+Main character Jawara, a muscular Sundanese village champion with short messy black hair, rough angry face, wearing a worn dark sleeveless shirt and loose dark pants, barefoot, sun-darkened skin, aggressive threatening gaze, muscular build.
+
+Panel 1: front portrait, face large and clear. Panel 2: side profile portrait. Panel 3: full body standing, arms crossed, arrogant. Panel 4: sitting cross-legged playing domino gambling, hiding a domino tile in his hand. Panel 5: fighting stance holding a wooden staff. Panel 6: kneeling with head bowed asking forgiveness.
+
+Same exact face, same hair, same clothes in every panel. No other people, no modern clothes.`},
+{cat:"Sheet",title:"Sheet Latar (tanpa lampu)",desc:"6 panel kampung kering, siang terang, tanpa lampu sama sekali.",hue:45,icon:"🏚️",prompt:`Create a background sheet, 6 panels in one image, empty locations with no people, photorealistic 1980s Indonesian silat film look, faded analog film colors, dry Sundanese village in the old days, bright daylight, no text, no labels, no watermark, no modern objects, no signs, no lamps, no electric bulbs, no motorcycles.
+
+Panel 1: dusty village road, bamboo woven houses with thatched roofs, dry cracked earth. Panel 2: shabby bamboo gambling stall exterior, wooden bench. Panel 3: inside the gambling stall, one wooden table, wooden benches, domino tiles on the table, daylight from the open door. Panel 4: dusty yard in front of the stall, wooden fence, dry trees. Panel 5: village road at sunset, long shadows, golden dust in the air. Panel 6: quiet village house interior, woven bamboo walls, simple wooden floor, daylight from the window.
+
+Same village, same houses, same dry season in every panel.`},
+{cat:"Sheet",title:"Sheet Storyboard 8 Panel",desc:"Masuk warung sampai Jawara minta maaf.",hue:200,icon:"🎬",prompt:`Create a storyboard sheet, 8 panels in one image, 2 rows of 4 panels, photorealistic 1980s Indonesian silat film look, faded analog film colors, dry Sundanese village in the old days, bamboo woven houses, thatched roofs, dusty cracked earth, bright daylight, no text, no labels, no watermark, no modern objects, no signs, no lamps, no electric bulbs.
+
+Same characters in every panel. Left: Bapa Ahmad aged 35, long black hair loose to his shoulders, faded dull green t-shirt with rolled-up sleeves, tied dark batik sarong, barefoot. Right: Jawara, muscular, short messy black hair, rough angry face, worn dark sleeveless shirt, loose dark pants, barefoot.
+
+Panel 1: Bapa walks into a shabby bamboo gambling stall. Panel 2: Bapa and Jawara sit facing each other playing domino gambling at a wooden table. Panel 3: Jawara secretly hides a domino tile, Bapa notices. Panel 4: Bapa holds Jawara's hand, the table falls over. Panel 5: Jawara attacks with a wooden bench, Bapa dodges. Panel 6: duel in the dusty yard, Bapa blocks Jawara's staff. Panel 7: Bapa sweeps Jawara's leg, Jawara falls. Panel 8: Jawara kneels asking forgiveness, Bapa stands calm at sunset.
+
+Same exact faces and clothes in every panel, no extra people, no extra props.`},
+{cat:"Pertarungan",title:"Base Prompt Konsistensi",desc:"Tempel di awal tiap prompt klip pertarungan.",hue:70,icon:"⚔️",prompt:`Photorealistic 1980s Indonesian silat film look, faded analog film colors, subtle film grain, dusty village ground, no text, no subtitles, no watermarks. Left of frame: Bapa, 35-year-old Sundanese village man, strong handsome classic silat hero face, untied long black hair down to shoulders and upper chest, no gray hair, sun-darkened skin, sharp arrogant gaze, muscular build, faded dull green t-shirt with rolled-up sleeves, tied dark batik sarong, barefoot; calm, steady, economical movement. Right of frame: Jawara, muscular man with short messy black hair, rough angry face, worn dark sleeveless shirt and loose dark pants, barefoot; aggressive, wide swings, wasteful energy. Bapa parries or evades every attack in one clean move with distance control. Thin dust kicked up per step, Bapa's loose hair and sarong moving with momentum, silent villagers watching in a circle in the background without entering. No blood, no extra props.`},
+{cat:"Pertarungan",title:"Klip 4 — Bangku (10 detik)",desc:"Ayun bangku, merunduk, dorong keluar pintu.",hue:25,icon:"🪑",prompt:`1980s Indonesian silat film, medium-full shot beside the stall doorway on dusty ground. Bapa on the left calm and steady in a faded dull green t-shirt and tied dark batik sarong; Jawara on the right in a worn dark sleeveless shirt and loose dark pants lifting a wooden bench high with wasteful effort, then swinging it horizontally toward Bapa. Bapa ducks low and smoothly in one clean move right under the bench swing, his long loose black hair and sarong swaying, then rises, steps in and pushes Jawara's chest with his palm, pushing Jawara backward out through the open stall doorway. Bapa holds a calm economical stance controlling distance as dust drifts. Silent villagers watching in a circle without entering. Faded analog film colors, no blood, no extra props.`},
+{cat:"Pertarungan",title:"Klip 5 — Tangan Kosong (10 detik)",desc:"Jab ditangkis, hook dihindari, dorong dua telapak.",hue:150,icon:"✋",prompt:`1980s Indonesian silat film, medium shot in an open dusty yard. Bapa on the left calm and economical in a faded dull green t-shirt and tied dark batik sarong; Jawara on the right in a worn dark sleeveless shirt and loose dark pants throws a straight right jab, parried cleanly by Bapa's left forearm in one tight move. Jawara follows with a wide left hook wasting energy; Bapa drops his posture low in one clean move to evade underneath, long loose black hair and sarong swaying. From his low evasion Bapa places a palm against Jawara's ribs to control distance, then pushes with both palms so Jawara steps backward several paces. Bapa stands composed maintaining distance control, dust lingering. Silent villagers watching in a circle. Faded analog film colors, no blood, no extra props.`},
+{cat:"Pertarungan",title:"Klip 6 — Tongkat (12 detik)",desc:"Ayun diagonal, tangkap putar, lempar, sapuan rendah.",hue:280,icon:"🥢",prompt:`1980s Indonesian silat film, wide-to-medium shot near a fence on dusty ground. Bapa on the left calm and economical in a faded dull green t-shirt and tied dark batik sarong; Jawara on the right in a worn dark sleeveless shirt and loose dark pants grabs one wooden stick from the fence and swings it diagonally while Bapa steps cleanly out of the line of attack in one step. The stick strikes the ground kicking up dust; Bapa catches the shaft and twists it cleanly until it slips free from Jawara's grip, then tosses the freed stick far to the left while Jawara lunges in with a wild backhand. Bapa shifts aside to evade and drops low to execute a low leg sweep, bringing Jawara down sitting in the dust while Bapa resets distance calmly. Silent villagers watching in a circle without entering. Faded analog film colors, no blood, no extra props.`},
+{cat:"Pertarungan",title:"Klip 7 — Akhir (10 detik)",desc:"Kunci lengan, berlutut, minta maaf, anggukan.",hue:330,icon:"🙏",prompt:`1980s Indonesian silat film ending scene, medium-full shot on dusty ground with a slow gentle push-in. Bapa on the left calm and steady in a faded dull green t-shirt and tied dark batik sarong; Jawara on the right in a worn dark sleeveless shirt and loose dark pants rises in frustration and charges forward to grab and strike while Bapa sidesteps smoothly in one move. Bapa catches Jawara's wrist, locks and twists the arm cleanly, and presses Jawara down until he kneels in the dust, then releases the arm lock calmly. Kneeling in the dust, Jawara brings both palms together in an apology gesture. Bapa replies with a slow nod in calm composure as thin dust settles. Silent villagers watching in a circle without entering. Faded analog film colors, no blood, no extra props.`},
+{cat:"Dialog",title:"Dialog Bapa & Jawara (Sunda)",desc:"Satu pembicara per klip, kunci suara Sunda alami.",hue:180,icon:"💬",prompt:`Klip 3, Bapa: "Curang manéh. Tile na disumputkeun."
+Klip 4, Jawara: "Manéh nuduh aing? Ayo buktikeun!"
+Klip 5, Bapa: "Aing teu sieun. Maju."
+Klip 6, Jawara: "Rasakeun ieu!"
+Klip 7, Bapa: "Élmu curang moal meunang."
+Klip 8, Jawara: "Ampun, Bapa. Aing éléh, taruhan dibalikeun."
+
+Voice lock for every dialogue prompt: speaks in Sundanese language (Bahasa Sunda) with natural Sundanese village pronunciation, not English, not Indonesian; natural human voice, natural breathing and pauses, slow clear delivery, not robotic, not synthetic-sounding. All other characters silent with closed lips.`},
+{cat:"Fakta Unik",title:"Visual Fakta Unik Green Bank",desc:"4 adegan vertikal, narator dan subtitle diedit terpisah.",hue:210,icon:"📡",prompt:`Vertical 9:16, about 40 seconds, 4 scenes of about 10 seconds each, real moving visuals, not still images being panned, not stick figures, no text, no logo, no watermark inside the visuals. No speaking characters, no dialogue.
+
+Scene 1, 0-10s: a quiet small village in a green valley in America, simple houses, empty road, no cell towers, camera moving slowly forward.
+Scene 2, 10-20s: a giant white radio telescope towering high, its huge dish facing the sky, camera rising slowly to show its enormous size.
+Scene 3, 20-30s: villagers indoors using old corded telephones, calm atmosphere with no mobile phones and no WiFi.
+Scene 4, 30-40s: a starry night, the giant telescope facing the sky, stars twinkling, deep silence.`},
+{cat:"Fakta Unik",title:"Naskah Narasi Fakta Unik",desc:"Hook pertanyaan, rahasia, fakta mengejutkan, penutup.",hue:240,icon:"🌌",prompt:`Tahukah kamu, ada desa yang warganya dilarang menggunakan wifi dan ponsel? Namanya Green Bank, di West Virginia, Amerika Serikat. Di desa ini berdiri teleskop radio raksasa, yang tingginya melebihi Patung Liberty. Teleskop itu bertugas menangkap sinyal dari luar angkasa. Masalahnya, sinyal tersebut sangat lemah, sehingga mudah terganggu. Satu ponsel saja sudah cukup untuk mengganggunya. Karena itu, kawasan seluas tiga belas ribu mil persegi di sekitarnya dijadikan zona sunyi radio. Di dekat teleskop, bluetooth dan microwave pun dibatasi. Warga di desa itu masih menggunakan telepon kabel dan bilik telepon umum. Jadi, Green Bank bukan desa tertinggal. Desa ini adalah penjaga pendengaran Bumi. Jangan lupa berlangganan dan bagikan video ini, ya.`},
+{cat:"Affiliate",title:"Template UGC Affiliate Shopee",desc:"Hook masalah, demo, kelengkapan, rating, harga, CTA.",hue:15,icon:"🛒",prompt:`Buat video UGC vertikal 9:16 sekitar 24 detik untuk produk affiliate Shopee. Struktur: 1) hook masalah kapital kuning di awal, 2) demo manfaat utama produk dari foto produk asli, 3) kelengkapan dan cara pakai, 4) bukti sosial rating dan jumlah penilaian asli dari listing, 5) harga asli dan CTA klik keranjang kuning. Narasi Bahasa Indonesia kalimat utuh baku, intonasi natural. Subtitle Indonesia satu lapis, tidak menutupi wajah atau produk. Label AI di pojok. Jangan mengarang harga, rating, stok, atau jumlah terjual; semua angka harus sama dengan listing.`},
+{cat:"Affiliate",title:"Judul & Deskripsi Shopee",desc:"Kata kunci terbaca algoritma, tanpa janji FYP.",hue:35,icon:"🏷️",prompt:`Judul: [Nama Produk] [Manfaat Utama] Buat [Kebutuhan Pembeli]
+Deskripsi: [Nama produk] membantu [masalah pembeli] dengan [fitur utama]. Cocok untuk [pengguna]. Rating [angka asli] dari [jumlah penilaian asli] penilaian. Harga [harga asli]. Klik keranjang kuning untuk cek variasi dan stok terbaru. #shopee #racunshopee #[kategori] #[manfaat]`}
+];
+const cats=["Semua",...new Set(P.map(p=>p.cat))];let cur="Semua";
+const f=document.getElementById('f'),grid=document.getElementById('grid'),q=document.getElementById('q');
+cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;if(c===cur)b.className='on';b.onclick=()=>{cur=c;[...f.children].forEach(x=>x.classList.toggle('on',x.textContent===c));render()};f.appendChild(b)});
+function prev(p){return `<svg viewBox="0 0 400 150" preserveAspectRatio="none"><defs><linearGradient id="g${p.hue}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${p.hue},45%,26%)"/><stop offset="1" stop-color="hsl(${p.hue+40},55%,14%)"/></linearGradient></defs><rect width="400" height="150" fill="url(#g${p.hue})"/><circle cx="330" cy="38" r="26" fill="hsl(${p.hue},80%,65%)" opacity=".8"/><path d="M0 118 L90 72 L170 104 L260 58 L400 108 L400 150 L0 150Z" fill="#000" opacity=".35"/><text x="22" y="92" font-size="52">${p.icon}</text></svg>`}
+function render(){const s=q.value.toLowerCase();const list=P.filter(p=>(cur==="Semua"||p.cat===cur)&&(p.title+p.desc+p.prompt).toLowerCase().includes(s));
+grid.innerHTML=list.length?list.map(p=>`<article class="card"><div class="prev">${prev(p)}<span class="tag">${p.cat}</span></div><div class="body"><h2>${p.title}</h2><p class="desc">${p.desc}</p><pre>${p.prompt.replace(/</g,'&lt;')}</pre><button class="copy">Salin Prompt</button></div></article>`).join(''):'<div class="empty">Tidak ada prompt yang cocok.</div>';
+[...grid.querySelectorAll('.copy')].forEach((b,i)=>b.onclick=async()=>{try{await navigator.clipboard.writeText(list[i].prompt);b.textContent='Tersalin ✓'}catch(e){b.textContent='Gagal, salin manual'}setTimeout(()=>b.textContent='Salin Prompt',1600)})}
+q.oninput=render;render();
+</script></body></html>
